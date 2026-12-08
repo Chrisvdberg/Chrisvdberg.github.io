@@ -16,7 +16,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 :focus-visible{outline:3px solid #ffb24a;outline-offset:2px}
 .in{max-width:1040px;margin:0 auto}
-.hd{background:var(--hd);color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px);overflow:hidden}
+.hd{background:var(--hd);color:#fff;padding:clamp(32px,5vw,56px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden}
 
 .hd h1{font-size:clamp(38px,5.6vw,60px);font-weight:700;line-height:1.02;letter-spacing:-.025em;margin:0}
 .hd p{margin:14px 0 0;max-width:56ch;color:#dce8f6;font-size:clamp(16px,1.9vw,18px)}
@@ -29,8 +29,9 @@ a.card:hover,a.card:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px v
 .card p{margin:0;color:var(--mut)}
 .card .go{margin-top:auto;align-self:flex-start;background:var(--hd);color:#fff;border-radius:12px;padding:10px 18px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 .card.soon{background:transparent;border-style:dashed}
-.logos{background:#fff;border-bottom:1px solid var(--line);padding:18px max(5vw,16px)}
-.logos .in{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(28px,5vw,56px)}
+.logos{background:#fff;border-bottom:1px solid var(--line);padding:20px max(5vw,16px)}
+.logos .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+@media(max-width:600px){.logos .in{justify-content:flex-start}}
 .logos a{display:inline-flex;align-items:center;min-height:56px;border-radius:8px}
 .logos img{display:block;width:auto;max-width:100%}
 footer{padding:0 max(5vw,16px) 40px}
@@ -64,7 +65,7 @@ footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-
 <a class="card" href="/presentaties/" id="presentaties">
 <span class="url">www.vdberg.eu/presentaties</span>
 <h2>Presentaties</h2>
-<p>Presentaties over onderwijs en programmeren, voor Bètapartners en uit de les. Als eerste: Git together over vibecoding in de informaticales.</p>
+<p>Presentaties voor Bètapartners, per sessie, en uit de les.</p>
 <span class="go">Bekijk de presentaties</span>
 </a>
 <a class="card" href="https://dekaper.vdberg.eu/">
