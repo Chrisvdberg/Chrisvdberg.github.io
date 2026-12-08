@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bètapartners</title>
+<meta name="description" content="Presentaties van Chris van den Berg over onderwijs en programmeren.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2732%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EC%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/lexend-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--hd:#1b5fae;--acc:#1b5fae}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid #ffb24a;outline-offset:2px}
+.in{max-width:1040px;margin:0 auto}
+.hd{background:var(--hd);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.hd h1{font-size:clamp(32px,4.6vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+.hd p{margin:10px 0 0;max-width:62ch;color:#dce8f6}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}
+.home:hover{color:#fff;text-decoration:underline}
+main{padding:clamp(24px,4vw,40px) max(5vw,16px) 8px}
+footer{padding:0 max(5vw,16px) 40px}
+footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.kop{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 20px;color:var(--mut)}
+section+section{margin-top:clamp(36px,5vw,56px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.sessie h3{font-size:20px;margin:0}
+.sessie .wanneer{margin:2px 0 14px;color:var(--mut);font-size:15px}
+.sessie+.sessie{margin-top:32px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.p{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none}
+.p:hover,.p:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);outline:none}
+.p img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1220;border-bottom:1px solid var(--line)}
+.p div{padding:16px 18px 18px}
+.p h2{font-size:19px;margin:0 0 4px;font-size:20px;line-height:1.2}
+.p p{margin:0;color:var(--mut);font-size:15px}
+.p .d{font-size:14px;font-weight:500;color:var(--mut);margin-bottom:6px;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.t{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;color:inherit;text-decoration:none}
+.t:hover,.t:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);outline:none}
+.t h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.t p{margin:0;color:var(--mut)}
+.t .n{margin-top:auto;padding-top:8px;font-size:14px;font-weight:500;color:var(--acc)}
+.leeg{background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut);max-width:62ch}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+<a class="home" href="/presentaties/">← Presentaties</a>
+<h1>Bètapartners</h1>
+<p>Bijeenkomsten van het vaksteunpunt wiskunde en informatica, per sessie.</p>
+</div></header>
+<main><div class="in">
+<article class="sessie">
+<h3>Git together: vibecoding</h3>
+<p class="wanneer">26 november 2026, Metis Montessori Lyceum</p>
+<div class="list">
+<a class="p" href="2026-11-26-git-together/"><img src="2026-11-26-git-together/voorkant.webp" width="600" height="450" alt=""><div><h2>Presentatie van de avond</h2><p>Welkom, programma, kennismaking en vervolg. Door Chris van den Berg.</p></div></a>
+<a class="p" href="2026-11-26-vibe-coding/"><img src="2026-11-26-vibe-coding/voorkant.webp" width="640" height="360" alt=""><div><h2>Vibe coding: programmeren in natuurlijke taal</h2><p>Workshop door Robert G. Belleman (UvA). Gedeeld met zijn toestemming.</p></div></a>
+</div>
+</article>
+</div></main>
+<footer><div class="in"><p><a href="/">www.vdberg.eu</a></p></div></footer>
+</body>
+</html>

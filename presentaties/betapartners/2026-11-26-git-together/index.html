@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git together: vibecoding</title>
+<meta name="description" content="Presentatie van de eerste bijeenkomst van het vaksteunpunt informatica van Bètapartners: Git together over vibecoding, 26 november 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2732%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EC%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/lexend-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--hd:#1b5fae;--acc:#1b5fae}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid #ffb24a;outline-offset:2px}
+.in{max-width:1040px;margin:0 auto}
+.hd{background:var(--hd);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.hd h1{font-size:clamp(32px,4.6vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+.hd p{margin:10px 0 0;max-width:62ch;color:#dce8f6}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}
+.home:hover{color:#fff;text-decoration:underline}
+main{padding:clamp(24px,4vw,40px) max(5vw,16px) 8px}
+footer{padding:0 max(5vw,16px) 40px}
+footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.deck{position:relative;background:#0b1220;border-radius:14px;overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.dia{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;justify-content:center}
+.dia img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;aspect-ratio:4/3}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.bar button,.bar a.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar .pri{background:var(--hd);color:#fff;border-color:var(--hd)}
+.bar button:disabled{opacity:.4;cursor:default}
+.num{font-variant-numeric:tabular-nums;color:var(--mut);min-width:4.5em}
+.sp{flex:1}
+.deck:fullscreen{display:flex;align-items:center;border-radius:0;background:#000}
+.deck:fullscreen .dia img{max-height:100vh}
+.info{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 40px;margin-top:32px}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h2{font-size:22px;margin:0 0 8px}
+.info p{margin:0 0 10px;color:var(--mut)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+details ol{color:var(--mut);padding-left:1.4em}
+details li{margin-bottom:10px}
+details b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+<a class="home" href="/presentaties/betapartners/">← Bètapartners</a>
+<h1>Git together: vibecoding</h1>
+<p>Eerste bijeenkomst van het vaksteunpunt informatica van Bètapartners, 26 november 2026 op het Metis Montessori Lyceum.</p>
+</div></header>
+<main><div class="in">
+<div class="deck" id="deck"><div class="track" id="track" tabindex="0" aria-label="Dia's, gebruik de pijltjestoetsen"><figure class="dia" id="dia-1"><img src="dia-01.webp" width="1200" height="900" alt="Dia 1: Git together" loading="eager" decoding="async"></figure><figure class="dia" id="dia-2"><img src="dia-02.webp" width="1200" height="900" alt="Dia 2: Welkom bij Git together" loading="eager" decoding="async"></figure><figure class="dia" id="dia-3"><img src="dia-03.webp" width="1200" height="900" alt="Dia 3: Waarom een vaksteunpunt" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-4"><img src="dia-04.webp" width="1200" height="900" alt="Dia 4: Programma" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-5"><img src="dia-05.webp" width="1200" height="900" alt="Dia 5: Kennismaken" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-6"><img src="dia-06.webp" width="1200" height="900" alt="Dia 6: Het git-together-bord" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-7"><img src="dia-07.webp" width="1200" height="900" alt="Dia 7: Vibecoding" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-8"><img src="dia-08.webp" width="1200" height="900" alt="Dia 8: Aan tafel" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-9"><img src="dia-09.webp" width="1200" height="900" alt="Dia 9: Wat doe je ermee?" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-10"><img src="dia-10.webp" width="1200" height="900" alt="Dia 10: Stemmen op het bord" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-11"><img src="dia-11.webp" width="1200" height="900" alt="Dia 11: Volgende bijeenkomsten" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-12"><img src="dia-12.webp" width="1200" height="900" alt="Dia 12: Tot de volgende keer" loading="lazy" decoding="async"></figure></div></div>
+<div class="bar">
+<button id="prev" aria-label="Vorige dia">← Vorige</button>
+<button id="next" class="pri" aria-label="Volgende dia">Volgende →</button>
+<span class="num" id="num" aria-live="polite">1 / 12</span>
+<span class="sp"></span>
+<button id="fs">Schermvullend</button>
+<a class="btn" href="git-together-2026-11-26.pdf">Download PDF</a>
+</div>
+<div class="info">
+<div>
+<h2>Over de bijeenkomst</h2>
+<p>Op veel scholen is de informaticadocent de enige van zijn vak. Git together is de plek om van elkaar te leren: wat werkt, waar loop je tegenaan en wat pakken we samen op. De avond draaide om vibecoding: programmeren door in gewone taal te beschrijven wat je wilt en een AI de code te laten schrijven.</p>
+<p>Deze dia's horen bij de rode draad van de avond. Het inhoudelijke deel over vibecoding verzorgde Rob Belleman (UvA). <a href="../2026-11-26-vibe-coding/">Bekijk zijn presentatie</a>.</p>
+</div>
+<div>
+<h2>Bediening</h2>
+<p>Pijltjestoetsen of vegen om te bladeren. Schermvullend werkt ook met de toets F.</p>
+</div>
+</div>
+<details><summary>Tekst van de dia's</summary><ol><li><b>Git together</b><br>Vibecoding<br>Donderdag 26 november 2026<br>Metis Montessori Lyceum</li><li><b>Welkom bij Git together</b><br>Pak koffie of thee en maak naamkaartje<br>Teken de presentielijst<br>Schrijf op een post-it waar je tegenaan loopt en plak hem bij Issues<br>We beginnen om 16.00</li><li><b>Waarom een vaksteunpunt</b><br>lidscholen van Bètapartners geven informatica<br>Op veel scholen ben je de enige informaticadocent.<br>Het vaksteunpunt is de plek om van elkaar te leren: wat werkt, waar loop je tegenaan, wat pakken we samen op.<br>Vanavond vooral: van elkaar horen.<br>Chris van den Berg<br>Docent wiskunde en informatica op het Metis, vaksteunpunt informatica Bètapartners</li><li><b>Programma</b><br>15.30<br>Inloop en het git-together-bord<br>16.00<br>Welkom en kennismaking<br>16.30<br>Vibecoding in de praktijk, Rob Belleman (UvA)<br>17.15<br>Zelf aan de slag<br>18.00<br>Diner, om 18.30 Loes van Kempen (UvA)<br>18.45<br>Wat doe je ermee in je lessen en je schoolexamen?<br>19.15<br>Roadmap, afspraken en vooruitblik<br>19.30<br>Afsluiting</li><li><b>Kennismaken</b><br>Een rondje langs iedereen.<br>Naam en school<br>Hoeveel leerlingen volgen bij jou informatica?<br>Welke issue heb je op het bord geplakt?</li><li><b>Het git-together-bord</b><br>De repository van vanavond. Vul aan wanneer je wilt.<br>Issues<br>Waar loop je tegenaan in je les?<br>Feature requests<br>Welke onderwerpen wil je in een volgende bijeenkomst behandeld zien?<br>Config<br>Hoe vaak, welke dag of waar? Zet een stip bij je keuze.<br>je krijgt drie stickers om te stemmen.</li><li><b>Vibecoding</b><br>in de praktijk<br>Rob Belleman<br>Universiteit van Amsterdam</li><li><b>Aan tafel</b><br>18.00<br>18.30<br>Loes van Kempen<br>UvA, programmamanager instroom bèta-lerarenopleidingen<br>Brainstorm van 15 minuten: hoe promoten we het vak?</li><li><b>Wat doe je ermee?</b><br>In je lessen en in je schoolexamen<br>Welke opdracht uit je eigen lessen zou je nu anders opzetten?<br>Wat toets je nog als een leerling de code kan laten schrijven?<br>Wat moet een leerling echt zelf kunnen?<br>Rondje tot slot: één ding dat je maandag anders doet.</li><li><b>Stemmen op het bord</b><br>Je krijgt drie stickers. Plak ze bij wat jij het belangrijkst vindt: een issue, een onderwerp of een keuze bij Config.<br>Alle drie op één punt mag ook.</li><li><b>Volgende bijeenkomsten</b><br>11 feb 2027<br>Digitale geletterdheid: wie doet het eigenlijk?<br>Sharon Calor (UvA en VU). Metis, 16.00 tot 20.00. Neem collega&#x27;s mee, ook van andere vakken.<br>???<br>Git together<br>Onderwerp uit de roadmap van vanavond.</li><li><b>Tot de volgende keer</b><br>Presentielijst nog niet getekend? Doe dat nu even<br>Vul het feedbackformulier in, de QR staat op de volgende slide<br>Vragen of ideeën: informatica@betapartners.nl<br>Dank aan Rob, Loes en het Metis.</li></ol></details>
+</div></main>
+<footer><div class="in"><p><a href="/">www.vdberg.eu</a>. Gemaakt voor Bètapartners, vaksteunpunt informatica.</p></div></footer>
+<script>
+{
+const t=document.getElementById('track'),n=t.children.length,num=document.getElementById('num'),pv=document.getElementById('prev'),nx=document.getElementById('next'),deck=document.getElementById('deck');
+let cur=0;
+let busy=0;const go=i=>{i=Math.max(0,Math.min(n-1,i));cur=i;busy=Date.now();num.textContent=(i+1)+' / '+n;pv.disabled=i===0;nx.disabled=i===n-1;t.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})};
+const upd=()=>{cur=Math.round(t.scrollLeft/t.clientWidth);num.textContent=(cur+1)+' / '+n;pv.disabled=cur===0;nx.disabled=cur===n-1;if(location.hash!=='#dia-'+(cur+1))history.replaceState(null,'','#dia-'+(cur+1))};
+let tm;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(upd,120)});
+pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+document.getElementById('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():deck.requestFullscreen()}catch(e){}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+ else if(e.key==='f'||e.key==='F')document.getElementById('fs').click()});
+new ResizeObserver(()=>{t.scrollLeft=cur*t.clientWidth}).observe(t);
+const m=location.hash.match(/^#dia-(\d+)$/);if(m){cur=Math.min(n,+m[1])-1;requestAnimationFrame(()=>{t.scrollLeft=cur*t.clientWidth;upd()})}else upd();
+}
+</script>
+</body>
+</html>
