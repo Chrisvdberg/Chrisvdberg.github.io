@@ -19,9 +19,6 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,sy
 .hd{background:var(--hd);color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px);overflow:hidden}
 
 .hd h1{font-size:clamp(38px,5.6vw,60px);font-weight:700;line-height:1.02;letter-spacing:-.025em;margin:0}
-.orgs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}
-.orgs a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px}
-.orgs a:hover{background:rgba(255,255,255,.12)}
 .hd p{margin:14px 0 0;max-width:56ch;color:#dce8f6;font-size:clamp(16px,1.9vw,18px)}
 main{padding:clamp(28px,4vw,48px) max(5vw,16px) 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
@@ -32,6 +29,10 @@ a.card:hover,a.card:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px v
 .card p{margin:0;color:var(--mut)}
 .card .go{margin-top:auto;align-self:flex-start;background:var(--hd);color:#fff;border-radius:12px;padding:10px 18px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 .card.soon{background:transparent;border-style:dashed}
+.logos{background:#fff;border-bottom:1px solid var(--line);padding:18px max(5vw,16px)}
+.logos .in{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(28px,5vw,56px)}
+.logos a{display:inline-flex;align-items:center;min-height:56px;border-radius:8px}
+.logos img{display:block;width:auto;max-width:100%}
 footer{padding:0 max(5vw,16px) 40px}
 footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-top:1px solid var(--line);padding-top:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -42,12 +43,15 @@ footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-
 <div>
 <h1>Chris</h1>
 <p>Docent wiskunde en informatica en vaksteunpuntcoördinator wiskunde en informatica bij Bètapartners in Amsterdam. Hier staan oefentools voor leerlingen, presentaties en de geschiedenis van ons woonschip.</p>
-<ul class="orgs" aria-label="Werkt voor">
-<li><a href="https://hetmml.nl/">Metis Montessori Lyceum</a></li>
-<li><a href="https://www.betapartners.nl/">Bètapartners</a></li>
-</ul>
 </div>
 </div></header>
+<section class="logos" aria-label="Werkt voor en met">
+<div class="in">
+<a href="https://hetmml.nl/"><img src="/logos/metis.png" alt="Metis Montessori Lyceum" width="507" height="120" style="height:40px"></a>
+<a href="https://www.betapartners.nl/"><img src="/logos/betapartners.png" alt="Bètapartners" width="218" height="120" style="height:56px"></a>
+<a href="https://www.uva.nl/"><img src="/logos/uva.png" alt="Universiteit van Amsterdam" width="508" height="120" style="height:44px"></a>
+</div>
+</section>
 
 <main><div class="in">
 <div class="grid">
