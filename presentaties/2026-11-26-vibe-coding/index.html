@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe coding: programmeren in natuurlijke taal</title>
+<meta name="description" content="Workshop Vibe coding door Robert G. Belleman (UvA) op Git together, de bijeenkomst van het vaksteunpunt informatica van Bètapartners, 26 november 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2732%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EC%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/lexend-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--hd:#1b5fae;--acc:#1b5fae}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid #ffb24a;outline-offset:2px}
+.in{max-width:1040px;margin:0 auto}
+.hd{background:var(--hd);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.hd h1{font-size:clamp(32px,4.6vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+.hd p{margin:10px 0 0;max-width:62ch;color:#dce8f6}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}
+.home:hover{color:#fff;text-decoration:underline}
+main{padding:clamp(24px,4vw,40px) max(5vw,16px) 8px}
+footer{padding:0 max(5vw,16px) 40px}
+footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.deck{position:relative;background:#0b1220;border-radius:14px;overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.dia{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;justify-content:center}
+.dia img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;aspect-ratio:16/9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.bar button,.bar a.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar .pri{background:var(--hd);color:#fff;border-color:var(--hd)}
+.bar button:disabled{opacity:.4;cursor:default}
+.num{font-variant-numeric:tabular-nums;color:var(--mut);min-width:4.5em}
+.sp{flex:1}
+.deck:fullscreen{display:flex;align-items:center;border-radius:0;background:#000}
+.deck:fullscreen .dia img{max-height:100vh}
+.info{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 40px;margin-top:32px}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h2{font-size:22px;margin:0 0 8px}
+.info p{margin:0 0 10px;color:var(--mut)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+details ol{color:var(--mut);padding-left:1.4em}
+details li{margin-bottom:10px}
+details b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+<a class="home" href="/presentaties/">← Presentaties</a>
+<h1>Vibe coding: programmeren in natuurlijke taal</h1>
+<p>Workshop door Robert G. Belleman (Universiteit van Amsterdam) op Git together, het vaksteunpunt informatica van Bètapartners, 26 november 2026.</p>
+</div></header>
+<main><div class="in">
+<div class="deck" id="deck"><div class="track" id="track" tabindex="0" aria-label="Dia's, gebruik de pijltjestoetsen"><figure class="dia" id="dia-1"><img src="dia-01.webp" width="1600" height="900" alt="Dia 1: Workshop" loading="eager" decoding="async"></figure><figure class="dia" id="dia-2"><img src="dia-02.webp" width="1600" height="900" alt="Dia 2: Agenda" loading="eager" decoding="async"></figure><figure class="dia" id="dia-3"><img src="dia-03.webp" width="1600" height="900" alt="Dia 3: Wat is “Vibe coding”?" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-4"><img src="dia-04.webp" width="1600" height="900" alt="Dia 4: Live demo: van prompt naar app" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-5"><img src="dia-05.webp" width="1600" height="900" alt="Dia 5: Prompt engineering" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-6"><img src="dia-06.webp" width="1600" height="900" alt="Dia 6: Hoe werkt het?" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-7"><img src="dia-07.webp" width="1600" height="900" alt="Dia 7: Toepassingen" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-8"><img src="dia-08.webp" width="1600" height="900" alt="Dia 8: Toepassingen" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-9"><img src="dia-09.webp" width="1600" height="900" alt="Dia 9: Toepassingen" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-10"><img src="dia-10.webp" width="1600" height="900" alt="Dia 10: Mogelijkheden en valkuilen" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-11"><img src="dia-11.webp" width="1600" height="900" alt="Dia 11: Wat betekent dit voor informatica onderwijs?" loading="lazy" decoding="async"></figure><figure class="dia" id="dia-12"><img src="dia-12.webp" width="1600" height="900" alt="Dia 12: Zelf aan de slag" loading="lazy" decoding="async"></figure></div></div>
+<div class="bar">
+<button id="prev" aria-label="Vorige dia">← Vorige</button>
+<button id="next" class="pri" aria-label="Volgende dia">Volgende →</button>
+<span class="num" id="num" aria-live="polite">1 / 12</span>
+<span class="sp"></span>
+<button id="fs">Schermvullend</button>
+<a class="btn" href="vibe-coding-belleman-2026-11-26.pdf">Download PDF</a>
+</div>
+<div class="info">
+<div>
+<h2>Over de workshop</h2>
+<p>Vibe coding is programmeren door in gewone taal te beschrijven wat je wilt, de code door een AI te laten schrijven en het resultaat in gesprek te verbeteren. Rob Belleman liet zien hoe dat werkt, waar het voor gebruikt wordt, wat de valkuilen zijn en wat het betekent voor het informaticaonderwijs. Daarna gingen de deelnemers zelf aan de slag.</p>
+<p>Gedeeld met toestemming van Rob Belleman. Zie ook de <a href="../2026-11-26-git-together/">presentatie van de avond zelf</a>.</p>
+</div>
+<div>
+<h2>Bediening</h2>
+<p>Pijltjestoetsen of vegen om te bladeren. Schermvullend werkt ook met de toets F.</p>
+</div>
+</div>
+<details><summary>Tekst van de dia's</summary><ol><li><b>Workshop</b><br>Vibe coding<br>Programmeren in natuurlijke taal<br>Robert G. Belleman – 26 november 2026</li><li><b>Agenda</b><br>Deel 1: 16:30 – 17:15<br>1. Wat is “Vibe coding”?<br>2. Live demo: van prompt naar app<br>3. Hoe werkt het?<br>4. Mogelijkheden en valkuilen<br>5. Wat betekent dit voor informatica onderwijs?<br>Deel 2: 17:15 – 18:00<br>•<br>Zelf aan de slag met Vibe coding!</li><li><b>Wat is “Vibe coding”?</b><br>1. Programmeren in natuurlijke taal:<br>beschrijven wat je wilt<br>2. AI code laten genereren<br>3. Via gesprekken het resultaat verbeteren<br>Werkwijze<br>Rol van de programmeur<br>Traditioneel programmeren<br>Schrijft en begrijpt de code zelf<br>AI-assisted coding<br>Schrijft code, maar gebruikt AI als<br>assistent<br>Vibe coding<br>Beschrijft het gewenste gedrag en stuurt<br>op het resultaat</li><li><b>Live demo: van prompt naar app</b><br>Prompt engineering<br>Onderwerp<br>“Maak een eenvoudige Breakoutgame met een bal, een paddle,<br>blokjes en een score. Zet alles in een<br>HTML file.”<br>Zorgt ervoor dat het resultaat in<br>een browser draait (HTML/CSS,<br>javascript)<br>Interactieve elementen</li><li><b>Prompt engineering</b><br>• Specificatie van de gewenste<br>oplossing<br>1. Beschrijf<br>• “Garbage in, garbage out”<br>• Balans tussen niet te veel en<br>niet te weinig specificeren<br>3. Test<br>2. Genereer<br>Verbeter en herhaal totdat de toepassing aan je<br>eisen voldoet</li><li><b>Hoe werkt het?</b><br>• Waarom kan een LLM code<br>genereren?<br>• Verschil tussen genereren van tekst<br>en software<br>• Context is belangrijk maar beperkt!<br>(bron)<br>(bron)<br>• Tools, agents<br>• Itereren: begin bij de basis en<br>verfijn naar een eindoplossing<br>1. Beschrijf<br>3. Test<br>2. Genereer</li><li><b>Toepassingen</b><br>3D Fetal Echocardiography Atlas<br>Ontwikkeling van een webapplicatie om geboorteafwijkingen in<br>ultrasound-opnamen te leren herkennen. (Marieke Buijtendijk,<br>AUMC; Rob Belleman, UvA)<br>React application, developed in Visual Code + Github Copilot.</li><li><b>Toepassingen</b><br>User interfaces:<br>Ontwikkeling van een UI voor een Unreal applicatie voor het blenden<br>van visemen op basis van phonemen. (Jari Andersen, UvA)</li><li><b>Toepassingen</b><br>Hardware:<br>… (3) programmeren van de<br>GAL logica …<br>Van (1) schema…<br>… naar een werkend<br>systeem!<br>… en (4) de ROM …<br>(68000 assembly)<br>… naar (2) PCB…<br>(beide in KiCad)</li><li><b>Mogelijkheden en valkuilen</b><br>Mogelijkheden:<br>Valkuilen:<br>• Snel: code genereren, itereren,<br>fouten opsporen, debuggen<br>• Iets dat werkt hoeft niet<br>functioneel correct te zijn<br>• Uitleg krijgen over onbekende<br>concepten, talen, technieken<br>• Hallucinaties, schijnzekerheid<br>• Complexere problemen<br>aanpakken<br>• “Cognitive offloading”: leer je<br>nou écht iets of denk je dat<br>alleen?<br>• Code die niemand meer begrijpt</li><li><b>Wat betekent dit voor informatica onderwijs?</b><br>Voor de docent:<br>productiviteitstool<br>Voor de student:<br>“productiviteitstool”<br>- Lesmateriaal verrijken, bv. met<br>interactieve apps<br>- Tutor: gepersonaliseerde uitleg<br>- Snel fouten in code opzoeken<br>en oplossingen<br>- Risico: het voelt als leren, maar<br>is er werkelijk iets geleerd?<br>- Automatisch nakijken van<br>uitwerkingen, beoordelen (?)<br>- Oefenen met studiemateriaal</li><li><b>Zelf aan de slag</b><br>1. Ga naar chatgpt.com<br>2. Log in (vooraf gratis<br>registreren)<br>3. Prompt! Vergeet niet af te<br>sluiten met<br>“Zet alles in een HTML<br>file.”!<br>Probeer bijvoorbeeld:<br>• Visualiseer een algoritme (bv. Bubble<br>Sort, Merge Sort, Quick Sort)<br>• Maak een spel of een nuttige app (bv.<br>een studieplanner, een kostentracker,<br>etc.)<br>• Test je kennis: “Maak een app die …<br>Stop er een syntactische fout in en een<br>logische fout maar vertel me niet wat die<br>is.”</li></ol></details>
+</div></main>
+<footer><div class="in"><p><a href="/">www.vdberg.eu</a>. Presentatie: Robert G. Belleman, Universiteit van Amsterdam.</p></div></footer>
+<script>
+{
+const t=document.getElementById('track'),n=t.children.length,num=document.getElementById('num'),pv=document.getElementById('prev'),nx=document.getElementById('next'),deck=document.getElementById('deck');
+let cur=0;
+let busy=0;const go=i=>{i=Math.max(0,Math.min(n-1,i));cur=i;busy=Date.now();num.textContent=(i+1)+' / '+n;pv.disabled=i===0;nx.disabled=i===n-1;t.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})};
+const upd=()=>{cur=Math.round(t.scrollLeft/t.clientWidth);num.textContent=(cur+1)+' / '+n;pv.disabled=cur===0;nx.disabled=cur===n-1;if(location.hash!=='#dia-'+(cur+1))history.replaceState(null,'','#dia-'+(cur+1))};
+let tm;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(upd,120)});
+pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+document.getElementById('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():deck.requestFullscreen()}catch(e){}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+ else if(e.key==='f'||e.key==='F')document.getElementById('fs').click()});
+new ResizeObserver(()=>{t.scrollLeft=cur*t.clientWidth}).observe(t);
+const m=location.hash.match(/^#dia-(\d+)$/);if(m){cur=Math.min(n,+m[1])-1;requestAnimationFrame(()=>{t.scrollLeft=cur*t.clientWidth;upd()})}else upd();
+}
+</script>
+</body>
+</html>
